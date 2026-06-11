@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理员登录 - 班级纪念站</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#dce3ea 0%,#e8ecf1 30%,#f0d8e0 60%,#d8e8f0 100%);}
+    .login-box{
+      background:rgba(255,255,255,0.5);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.4);border-radius:20px;padding:2.5rem;width:90%;max-width:400px;
+      box-shadow:0 16px 48px rgba(0,0,0,0.1);
+    }
+    .login-box h1{text-align:center;font-size:1.6rem;margin-bottom:0.3rem;color:#2c3e50}
+    .login-box p{text-align:center;color:#718096;margin-bottom:1.5rem;font-size:0.9rem}
+    label{display:block;margin-bottom:0.4rem;color:#2c3e50;font-weight:500;font-size:0.9rem}
+    input[type="text"],input[type="password"]{
+      width:100%;padding:12px 16px;margin-bottom:1rem;border:1px solid rgba(0,0,0,0.1);border-radius:10px;
+      font-size:1rem;background:rgba(255,255,255,0.6);transition:border-color 0.2s;
+    }
+    input:focus{outline:none;border-color:#299ED6}
+    button{
+      width:100%;padding:12px;background:#299ED6;color:#fff;border:none;border-radius:10px;
+      font-size:1rem;font-weight:600;cursor:pointer;transition:background 0.2s;
+    }
+    button:hover{background:#1a7aab}
+    .error{color:#e74c3c;font-size:0.85rem;margin-bottom:0.5rem;text-align:center}
+    .back{display:block;text-align:center;margin-top:1rem;color:#718096;font-size:0.85rem}
+  </style>
+</head>
+<body>
+<div class="login-box">
+  <h1>🔐 后台管理</h1>
+  <p>班级纪念站</p>
+  <div class="error" id="error" style="display:none"></div>
+  <form id="loginForm">
+    <label for="username">用户名</label>
+    <input type="text" id="username" name="username" required autocomplete="username">
+    <label for="password">密码</label>
+    <input type="password" id="password" name="password" required autocomplete="current-password">
+    <button type="submit">登录</button>
+  </form>
+  <a href="/" class="back">← 返回前台</a>
+</div>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var error = document.getElementById('error');
+  error.style.display = 'none';
+  var res = await fetch('/admin/api/login', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      username: document.getElementById('username').value,
+      password: document.getElementById('password').value,
+    }),
+  });
+  var data = await res.json();
+  if (data.success) {
+    window.location.href = data.redirect || '/admin';
+  } else {
+    error.textContent = data.error || '登录失败';
+    error.style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>

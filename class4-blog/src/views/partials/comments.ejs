@@ -1,0 +1,26 @@
+<% if (typeof post !== 'undefined' || typeof comments !== 'undefined' || currentPath.startsWith('/post/')) { %>
+<div class="comments-section glass-card" id="comments">
+  <h3 style="text-align:center;margin-bottom:1rem">💬 评论</h3>
+  <div id="twikoo"></div>
+  <noscript>请启用 JavaScript 查看评论</noscript>
+</div>
+<script>
+(function() {
+  var settings = <%- JSON.stringify(settings || {}) %>;
+  var envId = settings.twikoo_env_id || '<%= settings.twikoo_env_id || "" %>';
+  if (!envId) return;
+  var script = document.createElement('script');
+  script.src = 'https://lib.baomitu.com/twikoo/1.6.8/twikoo.all.min.js';
+  script.onload = function() {
+    if (typeof twikoo !== 'undefined') {
+      twikoo.init({
+        envId: envId,
+        el: '#twikoo',
+        path: window.location.pathname,
+      });
+    }
+  };
+  document.body.appendChild(script);
+})();
+</script>
+<% } %>

@@ -1,0 +1,89 @@
+<h1>⚡ 站点设置</h1>
+
+<div class="admin-card">
+  <h3>基本信息</h3>
+  <form id="settingsForm">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div class="form-group">
+        <label for="site_title">站点标题</label>
+        <input type="text" id="site_title" name="site_title" value="<%= settings.site_title || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="site_subtitle">副标题</label>
+        <input type="text" id="site_subtitle" name="site_subtitle" value="<%= settings.site_subtitle || '' %>">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="about_content">关于页面内容 (Markdown)</label>
+      <textarea id="about_content" name="about_content" rows="5"><%= settings.about_content || '' %></textarea>
+    </div>
+  </form>
+</div>
+
+<div class="admin-card" style="margin-top:1rem">
+  <h3>备案信息</h3>
+  <div class="form-group" style="display:flex;align-items:center;justify-content:space-between">
+    <span>ICP 备案开关</span>
+    <label class="toggle">
+      <input type="checkbox" id="icp_enabled" <%= settings.icp_enabled === 'true' ? 'checked' : '' %>>
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="form-group">
+    <label for="icp_beian">ICP 备案号</label>
+    <input type="text" id="icp_beian" value="<%= settings.icp_beian || '' %>" placeholder="例如：鄂ICP备2026016149号-1">
+  </div>
+
+  <div class="form-group" style="display:flex;align-items:center;justify-content:space-between;margin-top:1rem">
+    <span>公安备案开关</span>
+    <label class="toggle">
+      <input type="checkbox" id="gongan_enabled" <%= settings.gongan_enabled === 'true' ? 'checked' : '' %>>
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="form-group">
+    <label for="gongan_beian">公安备案号</label>
+    <input type="text" id="gongan_beian" value="<%= settings.gongan_beian || '' %>" placeholder="例如：鄂公网安备 XXXXXX号">
+  </div>
+</div>
+
+<div class="admin-card" style="margin-top:1rem">
+  <h3>评论与统计</h3>
+  <div class="form-group">
+    <label for="twikoo_env_id">Twikoo 环境 ID</label>
+    <input type="text" id="twikoo_env_id" value="<%= settings.twikoo_env_id || '' %>" placeholder="https://twikoo.xxx.xxx/.netlify/functions/twikoo">
+  </div>
+</div>
+
+<div style="margin-top:1rem;display:flex;gap:0.75rem">
+  <button type="button" class="btn btn-primary" id="saveSettings">💾 保存设置</button>
+  <span id="saveMsg" style="font-size:0.9rem;color:#27ae60;display:none;align-self:center">✅ 已保存</span>
+</div>
+
+<script>
+document.getElementById('saveSettings').addEventListener('click', async function() {
+  var data = {
+    site_title: document.getElementById('site_title').value,
+    site_subtitle: document.getElementById('site_subtitle').value,
+    about_content: document.getElementById('about_content').value,
+    icp_enabled: document.getElementById('icp_enabled').checked ? 'true' : 'false',
+    icp_beian: document.getElementById('icp_beian').value,
+    gongan_enabled: document.getElementById('gongan_enabled').checked ? 'true' : 'false',
+    gongan_beian: document.getElementById('gongan_beian').value,
+    twikoo_env_id: document.getElementById('twikoo_env_id').value,
+  };
+  var res = await fetch('/admin/api/settings', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data),
+  });
+  var result = await res.json();
+  if (result.success) {
+    var msg = document.getElementById('saveMsg');
+    msg.style.display = 'inline';
+    setTimeout(function() { msg.style.display = 'none'; }, 2000);
+  } else {
+    alert('保存失败: ' + (result.error || '未知错误'));
+  }
+});
+</script>

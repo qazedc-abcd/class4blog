@@ -1,0 +1,32 @@
+# 依赖
+node_modules/
+
+# 密钥和环境变量 — 绝不提交
+.env
+.env.local
+.env.production
+
+# 数据库文件（含 session 密钥、密码哈希）
+data/
+src/data/
+*.db
+*.sqlite
+
+# 用户上传的图片
+src/public/uploads/*
+!src/public/uploads/.gitkeep
+
+# Docker volumes
+docker/volumes/
+
+# 日志
+logs/
+*.log
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

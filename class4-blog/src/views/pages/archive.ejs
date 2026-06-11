@@ -1,0 +1,28 @@
+<section class="hero">
+  <h1>📚 文章归档</h1>
+  <p>这里记录了班级的每一个故事</p>
+</section>
+
+<section class="container">
+  <div class="archive-list">
+    <% var years = helpers.getArchiveYears(posts); %>
+    <% if (years.length === 0) { %>
+      <p style="text-align:center;color:var(--text-light);padding:4rem 0">还没有文章</p>
+    <% } %>
+    <% years.forEach(function(year) { %>
+      <div class="archive-year"><h2><%= year %></h2></div>
+      <% var months = helpers.groupByMonth(posts, year); %>
+      <% Object.keys(months).sort().forEach(function(month) { %>
+        <div class="archive-month">
+          <h3><%= month %>月</h3>
+          <% months[month].forEach(function(post) { %>
+            <div class="archive-item">
+              <span class="date"><%= post.created_at ? post.created_at.substring(5, 10) : '' %></span>
+              <a href="/post/<%= post.slug %>"><%= post.title %></a>
+            </div>
+          <% }) %>
+        </div>
+      <% }) %>
+    <% }) %>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+<section class="hero">
+  <h1>🖼️ 班级图库</h1>
+  <p>记录我们的每一个瞬间</p>
+</section>
+
+<section class="container">
+  <div class="gallery-filter">
+    <a href="/gallery" <%= !currentCategory ? 'class="active"' : '' %>>全部</a>
+    <% if (typeof categories !== 'undefined') { categories.forEach(function(cat) { %>
+      <a href="/gallery?category=<%= encodeURIComponent(cat.category) %>" <%= currentCategory === cat.category ? 'class="active"' : '' %>>
+        <%= cat.category %> (<%= cat.count %>)
+      </a>
+    <% }) } %>
+  </div>
+
+  <% if (typeof images !== 'undefined' && images.length > 0) { %>
+  <div class="gallery-grid">
+    <% images.forEach(function(img) { %>
+    <div class="gallery-item" onclick="openLightbox('/uploads/<%= img.filename %>', '<%= (img.title || '').replace(/'/g, "\\'") %>')">
+      <img src="/uploads/thumbnails/<%= img.filename %>" alt="<%= img.title || img.original_name %>" loading="lazy">
+      <% if (img.title) { %><div class="caption"><%= img.title %></div><% } %>
+    </div>
+    <% }) %>
+  </div>
+
+  <% if (totalPages > 1) { %>
+  <div class="pagination">
+    <% if (page > 1) { %><a href="/gallery?page=<%= page-1 %><%= currentCategory ? '&category=' + currentCategory : '' %>">← 上一页</a><% } %>
+    <% for (var i = 1; i <= totalPages; i++) { %>
+      <% if (i === page) { %><span class="current"><%= i %></span><% } else { %><a href="/gallery?page=<%= i %><%= currentCategory ? '&category=' + currentCategory : '' %>"><%= i %></a><% } %>
+    <% } %>
+    <% if (page < totalPages) { %><a href="/gallery?page=<%= page+1 %><%= currentCategory ? '&category=' + currentCategory : '' %>">下一页 →</a><% } %>
+  </div>
+  <% } %>
+
+  <% } else { %>
+  <div style="text-align:center;padding:4rem 1rem">
+    <h2 style="color:var(--text-light)">图库还是空的 📸</h2>
+    <p style="margin-top:0.5rem;color:var(--text-light)">去后台上传班级照片吧！</p>
+  </div>
+  <% } %>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<script>
+function openLightbox(src, title) {
+  var lb = document.getElementById('lightbox');
+  var img = document.getElementById('lightboxImg');
+  img.src = src;
+  img.alt = title;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  var lb = document.getElementById('lightbox');
+  lb.classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+</script>

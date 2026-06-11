@@ -1,0 +1,22 @@
+<h1>📊 仪表盘</h1>
+
+<div class="stats-grid">
+  <div class="stat-card admin-card">
+    <div class="num"><%= stats.postCount %></div>
+    <div class="label">文章总数</div>
+  </div>
+  <div class="stat-card admin-card">
+    <div class="num"><%= stats.imageCount %></div>
+    <div class="label">图库照片</div>
+  </div>
+</div>
+
+<div class="admin-card">
+  <h3>快捷操作</h3>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem">
+    <a href="/admin/posts/new" class="btn btn-primary">✏️ 写新文章</a>
+    <a href="/admin/gallery" class="btn btn-primary">📷 上传照片</a>
+    <a href="/admin/settings" class="btn">⚡ 修改设置</a>
+    <a href="/" target="_blank" class="btn">👀 查看前台</a>
+  </div>
+</div>

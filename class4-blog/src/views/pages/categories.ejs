@@ -1,0 +1,19 @@
+<section class="hero">
+  <h1>📂 文章分类</h1>
+  <p>按分类浏览文章</p>
+</section>
+
+<section class="container">
+  <div style="max-width:600px;margin:0 auto;padding:2rem 0 4rem">
+    <% if (typeof categories !== 'undefined' && categories.length > 0) { %>
+      <% categories.forEach(function(cat) { %>
+        <a href="/?category=<%= encodeURIComponent(cat.category) %>" class="glass-card" style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;margin-bottom:1rem;display:block">
+          <span style="font-weight:600;font-size:1.05rem"><%= cat.category %></span>
+          <span style="color:var(--text-light);margin-left:1rem"><%= cat.count %> 篇</span>
+        </a>
+      <% }) %>
+    <% } else { %>
+      <p style="text-align:center;color:var(--text-light);padding:3rem 0">暂无分类</p>
+    <% } %>
+  </div>
+</section>

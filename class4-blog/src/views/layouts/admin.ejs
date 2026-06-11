@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= typeof title !== 'undefined' ? title + ' - 后台' : '后台管理' %> - 班级纪念站</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <h2>⚙️ 后台管理</h2>
+    <nav>
+      <a href="/admin" <%= currentPath === '/admin' ? 'class="active"' : '' %>>📊 仪表盘</a>
+      <a href="/admin/posts" <%= currentPath.startsWith('/admin/posts') ? 'class="active"' : '' %>>📝 文章管理</a>
+      <a href="/admin/gallery" <%= currentPath === '/admin/gallery' ? 'class="active"' : '' %>>🖼️ 图库管理</a>
+      <a href="/admin/settings" <%= currentPath === '/admin/settings' ? 'class="active"' : '' %>>⚡ 站点设置</a>
+      <a href="/admin/logout">🚪 退出登录</a>
+    </nav>
+  </aside>
+  <div class="admin-main"><%- body %></div>
+</div>
+<script src="/js/admin.js"></script>
+</body>
+</html>

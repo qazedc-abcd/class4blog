@@ -1,0 +1,49 @@
+<h1>📝 文章管理</h1>
+
+<div style="margin-bottom:1rem">
+  <a href="/admin/posts/new" class="btn btn-primary">✏️ 新建文章</a>
+</div>
+
+<div class="admin-card" style="overflow-x:auto">
+  <% if (typeof posts !== 'undefined' && posts.length > 0) { %>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>标题</th>
+        <th>分类</th>
+        <th>状态</th>
+        <th>更新时间</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% posts.forEach(function(post) { %>
+      <tr>
+        <td>
+          <a href="/admin/posts/edit/<%= post.id %>"><%= post.title %></a>
+          <% if (post.sticky > 0) { %><span style="font-size:0.75rem">📌</span><% } %>
+        </td>
+        <td><%= post.category || '未分类' %></td>
+        <td><span class="badge <%= post.status === 'published' ? 'badge-published' : 'badge-draft' %>"><%= post.status === 'published' ? '已发布' : '草稿' %></span></td>
+        <td><%= helpers.formatDate(post.updated_at) %></td>
+        <td>
+          <a href="/admin/posts/edit/<%= post.id %>" class="btn btn-sm">编辑</a>
+          <a href="/post/<%= post.slug %>" target="_blank" class="btn btn-sm">查看</a>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <% } else { %>
+  <p style="text-align:center;color:#718096;padding:2rem">还没有文章，<a href="/admin/posts/new">点击这里</a>创建第一篇</p>
+  <% } %>
+
+  <% if (totalPages > 1) { %>
+  <div style="display:flex;gap:0.5rem;margin-top:1rem;justify-content:center">
+    <% for (var i = 1; i <= totalPages; i++) { %>
+      <% if (i === page) { %><span style="padding:6px 12px;background:#299ED6;color:#fff;border-radius:6px"><%= i %></span>
+      <% } else { %><a href="/admin/posts?page=<%= i %>" style="padding:6px 12px"><%= i %></a><% } %>
+    <% } %>
+  </div>
+  <% } %>
+</div>

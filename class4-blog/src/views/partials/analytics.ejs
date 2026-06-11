@@ -1,0 +1,14 @@
+<% if (settings && settings.leancloud_app_id && settings.leancloud_app_key) { %>
+<!-- LeanCloud PV/UV 统计 -->
+<script src="https://lib.baomitu.com/leancloud-storage/4.15.0/av-min.js"></script>
+<script>
+(function() {
+  AV.init({
+    appId: '<%= settings.leancloud_app_id %>',
+    appKey: '<%= settings.leancloud_app_key %>',
+    <% if (settings.leancloud_server_url) { %>serverURL: '<%= settings.leancloud_server_url %>',<% } %>
+  });
+  // 统计逻辑在 main.js 中
+})();
+</script>
+<% } %>

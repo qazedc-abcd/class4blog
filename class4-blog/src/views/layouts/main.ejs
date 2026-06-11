@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="<%= typeof settings !== 'undefined' && settings ? settings.theme || 'light' : 'light' %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title><%= typeof title !== 'undefined' ? title + ' - ' + (typeof settings !== 'undefined' && settings ? settings.site_title || '班级纪念站' : '班级纪念站') : (typeof settings !== 'undefined' && settings ? settings.site_title || '班级纪念站' : '班级纪念站') %></title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" href="/favicon.ico">
+  <% if (typeof post !== 'undefined' && post) { %>
+  <meta property="og:title" content="<%= post.title %>">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="<%= post.excerpt %>">
+  <% } %>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <%- include('../partials/agreement') %>
+  <main><%- body %></main>
+  <%- include('../partials/footer') %>
+  <script src="/js/duration.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/agreement.js"></script>
+  <%- include('../partials/analytics') %>
+</body>
+</html>

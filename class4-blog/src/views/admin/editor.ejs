@@ -1,0 +1,109 @@
+<h1><%= post ? '编辑文章' : '新建文章' %></h1>
+
+<div class="admin-card">
+  <form id="postForm">
+    <% if (post) { %><input type="hidden" id="postId" value="<%= post.id %>"><% } %>
+
+    <div class="form-group">
+      <label for="title">文章标题</label>
+      <input type="text" id="title" name="title" value="<%= post ? post.title : '' %>" required placeholder="输入文章标题">
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div class="form-group">
+        <label for="author">作者</label>
+        <input type="text" id="author" name="author" value="<%= post ? post.author : '2026届4班' %>">
+      </div>
+      <div class="form-group">
+        <label for="category">分类</label>
+        <select id="category" name="category">
+          <option value="未分类">未分类</option>
+          <% if (typeof categories !== 'undefined') { categories.forEach(function(c) { %>
+            <option value="<%= c.category %>" <%= post && post.category === c.category ? 'selected' : '' %>><%= c.category %></option>
+          <% }) } %>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem">
+      <div class="form-group">
+        <label for="tags">标签（逗号分隔）</label>
+        <input type="text" id="tags" name="tags" value="<%= post ? helpers.parseTags(post.tags).join(', ') : '' %>" placeholder="例如：梗, 同学">
+      </div>
+      <div class="form-group">
+        <label for="sticky">置顶权重（越大越靠前）</label>
+        <input type="number" id="sticky" name="sticky" value="<%= post ? post.sticky : '0' %>" min="0" max="999">
+      </div>
+      <div class="form-group">
+        <label for="status">状态</label>
+        <select id="status" name="status">
+          <option value="published" <%= post && post.status === 'published' ? 'selected' : '' %>>发布</option>
+          <option value="draft" <%= post && post.status === 'draft' ? 'selected' : '' %>>草稿</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>文章内容 (Markdown)</label>
+      <textarea id="content" name="content" required placeholder="使用 Markdown 格式撰写文章…"><%= post ? post.content : '' %></textarea>
+    </div>
+
+    <div style="display:flex;gap:0.75rem;margin-top:1rem">
+      <button type="submit" class="btn btn-primary" id="saveBtn">💾 保存文章</button>
+      <a href="/admin/posts" class="btn">取消</a>
+      <% if (post) { %>
+      <button type="button" class="btn btn-danger" id="deleteBtn">🗑 删除</button>
+      <% } %>
+    </div>
+  </form>
+</div>
+
+<!-- EasyMDE -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.css">
+<script src="https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.js"></script>
+<script>
+var easyMDE = new EasyMDE({
+  element: document.getElementById('content'),
+  spellChecker: false,
+  placeholder: '输入 Markdown 格式的文章内容…',
+  minHeight: '400px',
+  toolbar: ['bold','italic','heading','|','quote','unordered-list','ordered-list','|','link','image','table','|','preview','side-by-side','fullscreen','|','guide'],
+});
+
+document.getElementById('postForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var id = document.getElementById('postId');
+  var data = {
+    id: id ? id.value : null,
+    title: document.getElementById('title').value,
+    author: document.getElementById('author').value,
+    category: document.getElementById('category').value,
+    tags: JSON.stringify(document.getElementById('tags').value.split(',').map(function(t){return t.trim()}).filter(Boolean)),
+    sticky: parseInt(document.getElementById('sticky').value) || 0,
+    status: document.getElementById('status').value,
+    content: easyMDE.value(),
+  };
+  var method = id ? 'PUT' : 'POST';
+  var url = id ? '/admin/api/posts/' + id.value : '/admin/api/posts';
+  var res = await fetch(url, { method: method, headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
+  var result = await res.json();
+  if (result.success) {
+    alert('保存成功！');
+    window.location.href = '/admin/posts';
+  } else {
+    alert('保存失败: ' + (result.error || '未知错误'));
+  }
+});
+
+<% if (post) { %>
+document.getElementById('deleteBtn').addEventListener('click', async function() {
+  if (!confirm('确定要删除「<%= post.title %>」吗？此操作不可恢复。')) return;
+  var res = await fetch('/admin/api/posts/<%= post.id %>', { method: 'DELETE' });
+  var result = await res.json();
+  if (result.success) {
+    alert('已删除');
+    window.location.href = '/admin/posts';
+  }
+});
+<% } %>
+</script>

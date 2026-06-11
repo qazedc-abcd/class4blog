@@ -1,0 +1,53 @@
+<section class="hero">
+  <h1><%= settings.site_title || '班级纪念站' %></h1>
+  <p><%= settings.site_subtitle || '' %></p>
+</section>
+
+<section class="container">
+  <% if (typeof categories !== 'undefined' && categories.length > 0) { %>
+  <div class="gallery-filter">
+    <a href="/" <%= !currentCategory ? 'class="active"' : '' %>>全部</a>
+    <% categories.forEach(function(cat) { %>
+      <a href="/?category=<%= encodeURIComponent(cat.category) %>" <%= currentCategory === cat.category ? 'class="active"' : '' %>>
+        <%= cat.category %> (<%= cat.count %>)
+      </a>
+    <% }) %>
+  </div>
+  <% } %>
+
+  <% if (typeof posts !== 'undefined' && posts.length > 0) { %>
+  <div class="posts-grid">
+    <% posts.forEach(function(post) { %>
+    <article class="post-card glass-card">
+      <% if (post.category) { %><span class="card-category"><%= post.category %></span><% } %>
+      <h2><a href="/post/<%= post.slug %>"><%= post.title %></a></h2>
+      <div class="card-meta">
+        <span>📅 <%= helpers.formatDate(post.created_at) %></span>
+        <span>✍ <%= post.author %></span>
+      </div>
+      <% if (post.excerpt) { %><p class="card-excerpt"><%= helpers.truncate(post.excerpt, 120) %></p><% } %>
+      <div class="card-footer">
+        <a href="/post/<%= post.slug %>">阅读全文 →</a>
+        <span>🕐 <%= helpers.formatDate(post.created_at) %></span>
+      </div>
+    </article>
+    <% }) %>
+  </div>
+
+  <% if (totalPages > 1) { %>
+  <div class="pagination">
+    <% if (page > 1) { %><a href="/?page=<%= page-1 %><%= currentCategory ? '&category=' + currentCategory : '' %>">← 上一页</a><% } %>
+    <% for (var i = 1; i <= totalPages; i++) { %>
+      <% if (i === page) { %><span class="current"><%= i %></span><% } else { %><a href="/?page=<%= i %><%= currentCategory ? '&category=' + currentCategory : '' %>"><%= i %></a><% } %>
+    <% } %>
+    <% if (page < totalPages) { %><a href="/?page=<%= page+1 %><%= currentCategory ? '&category=' + currentCategory : '' %>">下一页 →</a><% } %>
+  </div>
+  <% } %>
+
+  <% } else { %>
+  <div style="text-align:center;padding:4rem 1rem">
+    <h2 style="color:var(--text-light)">还没有文章 📝</h2>
+    <p style="margin-top:0.5rem;color:var(--text-light)">去后台添加第一篇班级回忆吧！</p>
+  </div>
+  <% } %>
+</section>

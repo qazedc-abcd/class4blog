@@ -1,0 +1,46 @@
+# ============================================
+# 班级纪念站 - Docker Compose
+# 用法：docker compose up -d
+# ============================================
+
+version: '3.8'
+
+services:
+  blog:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: class4-blog
+    restart: unless-stopped
+    volumes:
+      - blog_data:/app/data
+      - blog_content:/app/content
+      - blog_uploads:/app/src/public/uploads
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - SESSION_SECRET=${SESSION_SECRET}
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - LEANCLOUD_APP_ID=${LEANCLOUD_APP_ID:-}
+      - LEANCLOUD_APP_KEY=${LEANCLOUD_APP_KEY:-}
+      - LEANCLOUD_SERVER_URL=${LEANCLOUD_SERVER_URL:-}
+      - TWIKOO_ENV_ID=${TWIKOO_ENV_ID:-}
+      - GITHUB_REPO=${GITHUB_REPO:-}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - TZ=Asia/Shanghai
+    networks:
+      - blog_net
+    # 不对外开放端口 — 由 1Panel Nginx 反向代理访问
+    # ports:
+    #   - "3000:3000"
+
+volumes:
+  blog_data:
+  blog_content:
+  blog_uploads:
+
+networks:
+  blog_net:
+    driver: bridge
